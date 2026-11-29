@@ -1,16 +1,16 @@
-*latex-unicode.txt*  Display LaTeX math as Unicode
+*latex-comments.txt*  Display LaTeX math as Unicode
 
 ==============================================================================
-CONTENTS                                                    *latex-unicode*
+CONTENTS                                                    *latex-comments*
 
-    1. Introduction ................ |latex-unicode-intro|
-    2. Setup ............... |latex-unicode-setup|
-    3. Commands ............... |latex-unicode-commands|
-    4. Lua API ............... |latex-unicode-api|
-    5. How it works ............... |latex-unicode-how|
+    1. Introduction ................ |latex-comments-intro|
+    2. Setup ............... |latex-comments-setup|
+    3. Commands ............... |latex-comments-commands|
+    4. Lua API ............... |latex-comments-api|
+    5. How it works ............... |latex-comments-how|
 
 ==============================================================================
-1. INTRODUCTION                                     *latex-unicode-intro*
+1. INTRODUCTION                                     *latex-comments-intro*
 
 This plugin shows LaTeX math as Unicode in two places:
 
@@ -25,10 +25,10 @@ Math is recognised either delimited (`$...$`, `$$...$$`, `\(...\)`,
 how Lean 4 docstrings usually write it.
 
 ==============================================================================
-2. SETUP                                           *latex-unicode-setup*
+2. SETUP                                           *latex-comments-setup*
 
-                                            *latex-unicode.setup()*
-require("latex_unicode").setup({ opts })
+                                            *latex-comments.setup()*
+require("latex_comments").setup({ opts })
 
 Options (defaults shown):
 >
@@ -41,42 +41,42 @@ The plugin calls setup() itself when it is loaded, so options are only needed
 to change something.
 
 ==============================================================================
-3. COMMANDS                                     *latex-unicode-commands*
+3. COMMANDS                                     *latex-comments-commands*
 
-:LatexUnicodeRender                             *:LatexUnicodeRender*
-    Re-render the current buffer. Useful after changing `vim.g.latex_unicode_src`
+:LatexCommentsRender                             *:LatexCommentsRender*
+    Re-render the current buffer. Useful after changing `vim.g.latex_comments_src`
     or the filetype.
 
-:LatexUnicodeToggle                             *:LatexUnicodeToggle*
+:LatexCommentsToggle                             *:LatexCommentsToggle*
     Toggle the in-buffer renderer on and off. The global switch is
-    `vim.g.latex_unicode_src`.
+    `vim.g.latex_comments_src`.
 
-:LatexUnicode {latex}                              *:LatexUnicode*
+:LatexComments {latex}                              *:LatexComments*
     Convert {latex} to Unicode, echo it and put it in the unnamed register.
     Example: >
-        :LatexUnicode \frac{a}{b}
+        :LatexComments \frac{a}{b}
 <
-:LatexUnicodeInsert {latex}                   *:LatexUnicodeInsert*
+:LatexCommentsInsert {latex}                   *:LatexCommentsInsert*
     Insert the converted {latex} after the cursor.
 
 ==============================================================================
-4. LUA API                                           *latex-unicode-api*
+4. LUA API                                           *latex-comments-api*
 
-require("latex_unicode").convert({latex})            *latex_unicode.convert()*
+require("latex_comments").convert({latex})            *latex_comments.convert()*
     Convert one snippet, without delimiters: >
-        require("latex_unicode").convert("\\frac{a}{b}")  -->  "(a)/(b)"
+        require("latex_comments").convert("\\frac{a}{b}")  -->  "(a)/(b)"
 <
-require("latex_unicode").convert_batch({texts})  *latex_unicode.convert_batch()*
+require("latex_comments").convert_batch({texts})  *latex_comments.convert_batch()*
     Convert a list of snippets with a single Python process.
 
-require("latex_unicode").render_markdown({text}) *latex_unicode.render_markdown()*
+require("latex_comments").render_markdown({text}) *latex_comments.render_markdown()*
     Replace the math spans of a markdown string with their Unicode form.
 
 ==============================================================================
-5. HOW IT WORKS                                     *latex-unicode-how*
+5. HOW IT WORKS                                     *latex-comments-how*
 
-python/latex_unicode.py converts LaTeX to Unicode (Python standard library
-only). lua/latex_unicode/source.lua finds the math spans of each line,
+python/latex_comments.py converts LaTeX to Unicode (Python standard library
+only). lua/latex_comments/source.lua finds the math spans of each line,
 converts them in one batch and draws them as virtual text with `conceal`.
 Rendering is debounced by 300 ms and cached per snippet.
 

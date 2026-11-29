@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""latex-unicode MCP stdio server for Vibe.
+"""LaTeX math to Unicode plain text.
 
-Port of the OpenCode latex-unicode.ts plugin: exposes a `render_maths` tool
-that renders LaTeX math to Unicode plain text for terminal display.
-Stdlib only; implements the MCP stdio transport (newline-delimited JSON-RPC).
+The converter behind latex-comments.nvim. Stdlib only. Also runs as an MCP
+stdio server (newline-delimited JSON-RPC) exposing a `render_maths` tool, so
+the same conversion is available outside Neovim.
 """
 import json
 import re
@@ -407,7 +407,7 @@ def handle(msg):
             "result": {
                 "protocolVersion": params.get("protocolVersion", "2025-06-18"),
                 "capabilities": {"tools": {}},
-                "serverInfo": {"name": "latex-unicode", "version": "1.0.0"},
+                "serverInfo": {"name": "latex-comments", "version": "1.0.0"},
             },
         }
     if method == "notifications/initialized" or method is None:

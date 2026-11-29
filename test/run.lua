@@ -25,10 +25,10 @@ local function ok(cond, what)
 end
 
 -- setup() runs from plugin/, which -l does not source
-require("latex_unicode").setup()
+require("latex_comments").setup()
 
-local lu = require("latex_unicode")
-local source = require("latex_unicode.source")
+local lu = require("latex_comments")
+local source = require("latex_comments.source")
 
 -- ── converter ───────────────────────────────────────────────────────────────
 eq(lu.convert("\\nu"), "ν", "convert \\nu")
@@ -74,7 +74,7 @@ vim.api.nvim_buf_set_lines(buf, 0, -1, false, lines)
 vim.bo[buf].filetype = "lean"
 source.render(buf, 0, #lines - 1)
 
-local ns = vim.api.nvim_create_namespace("latex_unicode_src")
+local ns = vim.api.nvim_create_namespace("latex_comments_src")
 local marks = vim.api.nvim_buf_get_extmarks(buf, ns, 0, -1, { details = true })
 eq(#marks, 1, "one extmark per math span")
 eq(marks[1][4].virt_text[1][1], "min(q, ν)", "extmark shows the rendered text")
@@ -84,15 +84,15 @@ local still = vim.api.nvim_buf_get_lines(buf, 0, -1, false)
 eq(still[1], lines[1], "buffer text is never modified")
 
 -- toggling off clears the namespace
-vim.g.latex_unicode_src = false
+vim.g.latex_comments_src = false
 source.clear(buf)
 eq(#vim.api.nvim_buf_get_extmarks(buf, ns, 0, -1, {}), 0, "clear removes extmarks")
-vim.g.latex_unicode_src = true
+vim.g.latex_comments_src = true
 
 -- ── commands ────────────────────────────────────────────────────────────────
-eq(vim.fn.exists(":LatexUnicodeRender"), 2, ":LatexUnicodeRender exists")
-eq(vim.fn.exists(":LatexUnicodeToggle"), 2, ":LatexUnicodeToggle exists")
-eq(vim.fn.exists(":LatexUnicodeInsert"), 2, ":LatexUnicodeInsert exists")
+eq(vim.fn.exists(":LatexCommentsRender"), 2, ":LatexCommentsRender exists")
+eq(vim.fn.exists(":LatexCommentsToggle"), 2, ":LatexCommentsToggle exists")
+eq(vim.fn.exists(":LatexCommentsInsert"), 2, ":LatexCommentsInsert exists")
 
 -- ── report ──────────────────────────────────────────────────────────────────
 if #failures > 0 then

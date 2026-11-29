@@ -1,11 +1,11 @@
 -- Display-only rendering of LaTeX in buffer text, using extmark virt_text.
 -- The buffer content is never modified: `:w` always writes the original ASCII.
 
-local converter = require("latex_unicode.converter")
+local converter = require("latex_comments.converter")
 
 local M = {}
 
-local ns = vim.api.nvim_create_namespace("latex_unicode_src")
+local ns = vim.api.nvim_create_namespace("latex_comments_src")
 local timers = {}
 
 -- Delimited math is always rendered. Bare LaTeX (Lean docstrings write math
@@ -119,7 +119,7 @@ end
 ---@param first? integer
 ---@param last? integer
 function M.render(buf, first, last)
-	if vim.g.latex_unicode_src == false then
+	if vim.g.latex_comments_src == false then
 		return
 	end
 	if not vim.api.nvim_buf_is_valid(buf) then
@@ -172,7 +172,7 @@ end
 --- LAZY: paint the visible range on the next tick so the file shows up
 --- immediately, then the whole buffer after a short debounce (also on typing).
 function M.schedule(buf)
-	if vim.g.latex_unicode_src == false then
+	if vim.g.latex_comments_src == false then
 		return
 	end
 	vim.defer_fn(function()
@@ -211,7 +211,7 @@ end
 
 --- conceallevel is what makes the extmark conceal take effect
 function M.set_conceal(buf)
-	if vim.g.latex_unicode_src == false or not M.enabled(buf) then
+	if vim.g.latex_comments_src == false or not M.enabled(buf) then
 		return
 	end
 	for _, w in ipairs(vim.fn.win_findbuf(buf)) do

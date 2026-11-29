@@ -1,4 +1,4 @@
-# latex-unicode.nvim
+# latex-comments.nvim
 
 Display LaTeX math as Unicode inside Neovim — in buffer text and in LSP hover
 popups. Nothing is ever written to the file: the conversion is display-only,
@@ -27,20 +27,20 @@ lazy.nvim:
 
 ```lua
 {
-  "drozd324/latex-unicode.nvim",
+  "drozd324/latex-comments.nvim",
   ft = { "lean" },      -- or lazy = false to render every configured filetype
   opts = {},
 }
 ```
 
-Without `opts` you still get the defaults from `plugin/latex_unicode.lua`.
+Without `opts` you still get the defaults from `plugin/latex_comments.lua`.
 To pass options while staying lazy, use `opts = { ... }` (lazy.nvim calls
 `setup()` for you) or `init`/`config` as usual.
 
 ## Configuration
 
 ```lua
-require("latex_unicode").setup({
+require("latex_comments").setup({
   -- filetypes that get the in-buffer renderer
   filetypes = { "lean" },
   -- render `$...$` / `\(...\)` in LSP hover popups for these filetypes too
@@ -56,18 +56,18 @@ require("latex_unicode").setup({
 
 | Command | Effect |
 | --- | --- |
-| `:LatexUnicodeRender` | (re)render the current buffer |
-| `:LatexUnicodeToggle` | turn the in-buffer renderer on/off |
-| `:LatexUnicode {latex}` | convert a snippet, put it in the unnamed register |
-| `:LatexUnicodeInsert {latex}` | insert the converted snippet after the cursor |
+| `:LatexCommentsRender` | (re)render the current buffer |
+| `:LatexCommentsToggle` | turn the in-buffer renderer on/off |
+| `:LatexComments {latex}` | convert a snippet, put it in the unnamed register |
+| `:LatexCommentsInsert {latex}` | insert the converted snippet after the cursor |
 
-`vim.g.latex_unicode_src = false` disables the in-buffer renderer globally,
-and `vim.g.latex_unicode_no_setup = true` skips the automatic `setup()`.
+`vim.g.latex_comments_src = false` disables the in-buffer renderer globally,
+and `vim.g.latex_comments_no_setup = true` skips the automatic `setup()`.
 
 ## API
 
 ```lua
-local lu = require("latex_unicode")
+local lu = require("latex_comments")
 lu.convert("\\frac{a}{b}")            -- "(a)/(b)"
 lu.convert_batch({ "\\nu", "\\min" }) -- { "ν", "min" }, one python process
 lu.render_markdown("see $\\nu$")      -- "see ν"
@@ -75,12 +75,12 @@ lu.render_markdown("see $\\nu$")      -- "see ν"
 
 ## How it works
 
-- `python/latex_unicode.py` is the converter (stdlib only). It is a small
+- `python/latex_comments.py` is the converter (stdlib only). It is a small
   tokeniser/replacer for the common LaTeX math vocabulary: Greek letters,
   operators and relations, functions (`\min`, `\dim`, `\ker`, …), accents,
   `\frac` / `\sqrt` / `\binom`, sub/superscripts, fonts (`\mathbb`, `\mathcal`,
   `\mathfrak`), and spacing commands.
-- `lua/latex_unicode/source.lua` finds math spans on each line — delimited
+- `lua/latex_comments/source.lua` finds math spans on each line — delimited
   `$...$` anywhere, undelimited LaTeX inside doc comments — converts them in
   one batch per pass, and draws the result with `virt_text` + `conceal`.
 - Conversion is debounced (300 ms) and cached, and the visible range is drawn

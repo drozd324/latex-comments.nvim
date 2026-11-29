@@ -1,7 +1,7 @@
 -- Public surface: setup() + commands, and the wiring of the two renderers.
 
-local converter = require("latex_unicode.converter")
-local source = require("latex_unicode.source")
+local converter = require("latex_comments.converter")
+local source = require("latex_comments.source")
 
 local M = {}
 
@@ -26,24 +26,24 @@ local function render_current_buffer()
 end
 
 local function setup_commands()
-	vim.api.nvim_create_user_command("LatexUnicodeRender", render_current_buffer, {
+	vim.api.nvim_create_user_command("LatexCommentsRender", render_current_buffer, {
 		desc = "Render LaTeX math in the current buffer (display only)",
 	})
-	vim.api.nvim_create_user_command("LatexUnicodeToggle", function()
-		vim.g.latex_unicode_src = not vim.g.latex_unicode_src
-		if vim.g.latex_unicode_src then
+	vim.api.nvim_create_user_command("LatexCommentsToggle", function()
+		vim.g.latex_comments_src = not vim.g.latex_comments_src
+		if vim.g.latex_comments_src then
 			render_current_buffer()
 		else
 			source.clear(vim.api.nvim_get_current_buf())
 		end
-		vim.notify("latex_unicode_src = " .. tostring(vim.g.latex_unicode_src))
+		vim.notify("latex_comments_src = " .. tostring(vim.g.latex_comments_src))
 	end, { desc = "Toggle LaTeX rendering in the current buffer" })
-	vim.api.nvim_create_user_command("LatexUnicode", function(args)
+	vim.api.nvim_create_user_command("LatexComments", function(args)
 		local out = converter.convert(args.args)
 		vim.notify(out)
 		vim.fn.setreg(vim.v.register, out)
 	end, { nargs = 1, desc = "Convert LaTeX to Unicode (result to register)" })
-	vim.api.nvim_create_user_command("LatexUnicodeInsert", function(args)
+	vim.api.nvim_create_user_command("LatexCommentsInsert", function(args)
 		local out = converter.convert(args.args)
 		vim.api.nvim_put({ out }, "c", true, true)
 	end, { nargs = 1, desc = "Insert LaTeX converted to Unicode" })
@@ -69,7 +69,7 @@ local function setup_autocmds(group)
 				source.set_conceal(buf)
 			end
 			if args.event == "FileType" or args.event == "LspAttach" then
-				require("latex_unicode.hover").attach(buf)
+				require("latex_comments.hover").attach(buf)
 				setup_buffer(buf)
 			end
 		end,
@@ -95,9 +95,9 @@ end
 ---@param opts? table merged into the converter defaults
 function M.setup(opts)
 	converter.config = vim.tbl_deep_extend("force", converter.config, opts or {})
-	vim.g.latex_unicode_src = vim.g.latex_unicode_src ~= false
+	vim.g.latex_comments_src = vim.g.latex_comments_src ~= false
 
-	local group = vim.api.nvim_create_augroup("latex_unicode_nvim", { clear = true })
+	local group = vim.api.nvim_create_augroup("latex_comments_nvim", { clear = true })
 	setup_commands()
 	setup_autocmds(group)
 

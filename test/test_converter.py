@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, "python"))
 
-from latex_unicode import latex_to_unicode  # noqa: E402
+from latex_comments import latex_to_unicode  # noqa: E402
 
 
 class Greek(unittest.TestCase):
@@ -141,7 +141,7 @@ class Structural(unittest.TestCase):
 
 class Cli(unittest.TestCase):
     def test_batch_mode(self):
-        cli = os.path.join(ROOT, "python", "latex_unicode_cli.py")
+        cli = os.path.join(ROOT, "python", "latex_comments_cli.py")
         seps = "\x1f"
         out = subprocess.run(
             [sys.executable, cli],

@@ -2,7 +2,7 @@
 -- math in their docs. The float does not take focus, so any cursor movement
 -- closes it, exactly like the built-in hover.
 
-local converter = require("latex_unicode.converter")
+local converter = require("latex_comments.converter")
 
 local M = {}
 

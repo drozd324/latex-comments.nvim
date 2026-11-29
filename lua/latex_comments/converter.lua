@@ -3,14 +3,14 @@
 
 local M = {}
 
--- plugin root, resolved from this file: lua/latex-unicode/converter.lua
+-- plugin root, resolved from this file: lua/latex_comments/converter.lua
 local function plugin_root()
 	local src = debug.getinfo(1, "S").source:sub(2)
 	return vim.fn.fnamemodify(src, ":h:h:h")
 end
 
 M.root = plugin_root()
-M.cli = M.root .. "/python/latex_unicode_cli.py"
+M.cli = M.root .. "/python/latex_comments_cli.py"
 
 M.config = {
 	-- python executable used to run the converter
@@ -42,7 +42,7 @@ local function python_ok()
 	M.config.check_python = false
 	local ok = vim.fn.executable(M.config.python) == 1
 	if not ok then
-		vim.notify("latex-unicode.nvim: cannot execute " .. M.config.python, vim.log.levels.WARN)
+		vim.notify("latex-comments.nvim: cannot execute " .. M.config.python, vim.log.levels.WARN)
 	end
 	return ok
 end
@@ -82,7 +82,7 @@ function M.convert_batch(texts)
 	end
 	local out = vim.fn.system({ M.config.python, M.cli }, table.concat(texts, batch_sep))
 	if vim.v.shell_error ~= 0 then
-		vim.notify("latex-unicode.nvim: converter failed", vim.log.levels.WARN)
+		vim.notify("latex-comments.nvim: converter failed", vim.log.levels.WARN)
 		return texts
 	end
 	local parts = vim.split(out, batch_sep, { plain = true })
