@@ -96,13 +96,23 @@ end
 ---@param text string
 ---@param opts? { inline_dollars?: boolean }
 ---@return string
+local BACKSLASH = string.char(92)
+
 function M.render_markdown(text, opts)
 	opts = opts or {}
+	if opts.unescape ~= false then
+		-- leanls sends docstring math with doubled backslashes ("$\\nu$"),
+		-- the same escaping the source renderer undoes. Halving them here keeps
+		-- "\\mathbf" from being read as an escaped backslash plus "mathbf".
+		text = text:gsub("\\\\", "\\")
+	end
 	-- one capture per pattern: the formula body, without its delimiters
 	local patterns = {
 		"%$%$(.-)%$%$",
 		"\\%[(.-)\\%]",
-		"\\\\([^)]*)\\\\)",
+		-- a backslash is ordinary in a Lua pattern: one "\\" in source is
+		-- one literal backslash, which is what "\(" is made of
+		BACKSLASH .. "%((.-)" .. BACKSLASH .. "%)",
 	}
 	if opts.inline_dollars ~= false then
 		table.insert(patterns, 2, "%$([^$\n]-)%$")

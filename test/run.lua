@@ -49,6 +49,29 @@ eq(
 	"render_markdown leaves plain text alone"
 )
 
+-- leanls sends docstring math with every backslash doubled. Left alone that
+-- turns "\\nu" into an escaped backslash plus "nu", which renders as a bare
+-- "v" in the hover popup: Kreisteilung 6 (KrylovGrade.lean).
+eq(lu.render_markdown("$\\\\nu$"), "ν", "render_markdown undoes leanls' doubled backslashes")
+eq(
+	lu.render_markdown("the grade $\\\\nu$ of $\\\\mathbf{b}$"),
+	"the grade ν of b",
+	"render_markdown handles several doubled spans on one line"
+)
+eq(
+	lu.render_markdown("$\\\\nu$", { unescape = false }),
+	"\\ν",
+	"render_markdown can opt out of unescaping"
+)
+-- the \\(...\\) pattern used to carry a stray capture group, so any line with
+-- more than one span raised "invalid pattern capture"
+eq(lu.render_markdown("inline \\[\\nu\\] here"), "inline ν here", "render_markdown \\[...\\]")
+eq(
+	lu.render_markdown("a \\(\\nu\\) and \\(\\alpha\\)"),
+	"a ν and α",
+	"render_markdown two \\(...\\) spans"
+)
+
 -- ── span detection ──────────────────────────────────────────────────────────
 local spans = source.spans("/-- `\\min(q, \\\\nu)`: dimension -/")
 eq(#spans, 1, "one bare span in a docstring")
