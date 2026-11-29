@@ -85,8 +85,19 @@ function M.show()
 			{ buffer = buf, once = true, callback = close }
 		)
 		for _, key in ipairs({
-			"q", "<Esc>", "j", "k", "h", "l", "<Up>", "<Down>", "<Left>", "<Right>",
-			"<CR>", "gg", "G",
+			"q",
+			"<Esc>",
+			"j",
+			"k",
+			"h",
+			"l",
+			"<Up>",
+			"<Down>",
+			"<Left>",
+			"<Right>",
+			"<CR>",
+			"gg",
+			"G",
 		}) do
 			vim.keymap.set("n", key, close, { buffer = fbuf, desc = "Close hover" })
 		end
